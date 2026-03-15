@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Lab — Grammar & Literary Terms</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#faf8f4;--s1:#f2efe9;--s2:#e8e4dc;
+  --b1:#ddd9d0;--b2:#ccc7bc;
+  --t1:#1a1916;--t2:#5c5a54;--t3:#9c9a94;
+  --f:'Literata',Georgia,serif;--fm:'IBM Plex Mono',monospace;
+  --sc:#2a5caa;--ok:#1a7a4a;--no:#b83030;
+  --pos:#2a5caa;--anat:#7a3a9a;--clause:#1a7a4a;--sent:#c45a10;--prob:#b83030;--lit:#8a6a00;
+}
+html{font-size:16px}
+body{background:var(--bg);color:var(--t1);font-family:var(--f);min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 27px,var(--b1) 27px,var(--b1) 28px);pointer-events:none;z-0;opacity:.35}
+#wrap{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:2.25rem 1.25rem 6rem}
+
+.hdr{margin-bottom:2rem;padding-bottom:1.25rem;border-bottom:2px solid var(--t1)}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start}
+.hdr-title{font-size:1.5rem;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.hdr-em{font-style:italic;font-weight:400}
+.hdr-sub{font-family:var(--fm);font-size:.6rem;color:var(--t3);letter-spacing:.12em;text-transform:uppercase;margin-top:.35rem}
+.xp-block{text-align:right}
+.xp-n{font-family:var(--fm);font-size:1.2rem;font-weight:600;color:var(--t1)}
+.xp-l{font-family:var(--fm);font-size:.56rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-top:.1rem}
+
+.speed-row{display:flex;align-items:center;gap:.7rem;margin-bottom:1.75rem;padding:.65rem .9rem;background:var(--s1);border:1px solid var(--b1);border-radius:4px;flex-wrap:wrap}
+.speed-label{font-family:var(--fm);font-size:.58rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;flex-shrink:0}
+.speed-opts{display:flex;gap:.3rem}
+.speed-btn{font-family:var(--fm);font-size:.58rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);background:transparent;border:1px solid var(--b2);padding:.22rem .5rem;border-radius:3px;cursor:pointer;transition:all .15s}
+.speed-btn.on{color:var(--bg);background:var(--t2);border-color:var(--t2)}
+.speed-note{font-family:var(--fm);font-size:.53rem;color:var(--t3);margin-left:auto}
+
+.sec-label{font-family:var(--fm);font-size:.58rem;color:var(--t3);text-transform:uppercase;letter-spacing:.14em;padding:.7rem 0 .45rem;margin-top:.5rem;border-top:1px solid var(--b1)}
+.sec-label:first-of-type{border-top:none;margin-top:0;padding-top:0}
+
+.sk-list{display:flex;flex-direction:column;gap:.45rem}
+.sk-card{
+  --sc:#2a5caa;
+  background:var(--s1);border:1px solid var(--b1);border-left:3px solid var(--sc);
+  border-radius:4px;padding:1rem 1.1rem;cursor:pointer;
+  transition:background .15s,transform .15s;
+}
+.sk-card:hover{background:var(--s2);transform:translateX(3px)}
+.sk-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem}
+.sk-left{display:flex;align-items:center;gap:.6rem}
+.sk-icon{font-family:var(--fm);font-size:.75rem;font-weight:600;color:var(--sc);width:1.3rem;text-align:center;flex-shrink:0}
+.sk-name{font-size:.92rem;font-weight:600;line-height:1.2;color:var(--t1)}
+.sk-dsub{font-family:var(--fm);font-size:.58rem;color:var(--t3);margin-top:.1rem;letter-spacing:.02em}
+.sk-right{display:flex;flex-direction:column;align-items:flex-end;gap:.25rem}
+.sk-badge{font-family:var(--fm);font-size:.54rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--sc);border:1px solid var(--sc);padding:.13rem .42rem;border-radius:2px;white-space:nowrap}
+.sk-badge.cert{background:var(--sc);color:var(--bg)}
+.sk-timed{font-family:var(--fm);font-size:.5rem;color:var(--t3);letter-spacing:.06em}
+.sk-bot{display:flex;align-items:center;gap:.6rem}
+.sk-trk{flex:1;height:2px;background:var(--b1);border-radius:2px;overflow:hidden}
+.sk-fill{height:100%;border-radius:2px;transition:width .7s ease}
+.sk-pct{font-family:var(--fm);font-size:.64rem;font-weight:600;min-width:2.4rem;text-align:right}
+.sk-go{font-family:var(--fm);font-size:.54rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;background:transparent;border:1px solid var(--sc);padding:.24rem .55rem;border-radius:2px;cursor:pointer;transition:background .15s,color .15s}
+.sk-go:hover{color:var(--bg)!important;background:var(--sc)!important}
+
+.gv{animation:gfade .25s ease}
+@keyframes gfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.g-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.35rem}
+.g-back{font-family:var(--fm);font-size:.68rem;color:var(--t3);background:none;border:none;cursor:pointer;padding:0;transition:color .15s}
+.g-back:hover{color:var(--t1)}
+.g-meta{display:flex;align-items:center;gap:.75rem}
+.g-prog{font-family:var(--fm);font-size:.62rem;color:var(--t3);letter-spacing:.05em}
+.g-streak{font-family:var(--fm);font-size:.56rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.18rem .48rem;border-radius:2px;transition:all .3s}
+.g-streak.cold{color:var(--t3);border:1px solid var(--b2)}
+.g-streak.warm{border:1px solid var(--sc)}
+.g-streak.hot{color:var(--bg);border:1px solid var(--sc)}
+.g-streak.fire{color:var(--bg);animation:hotpulse .5s ease infinite alternate}
+@keyframes hotpulse{from{opacity:.85}to{opacity:1}}
+
+.drain-wrap{height:3px;background:var(--b1);border-radius:4px 4px 0 0;overflow:hidden}
+.drain-bar{height:100%;width:100%;border-radius:4px 4px 0 0}
+
+.q-card{background:var(--s1);border:1px solid var(--b1);border-top:none;border-radius:0 0 4px 4px;padding:1.4rem 1.25rem 1.2rem;margin-bottom:.8rem}
+.q-card.notimed{border-top:2px solid var(--sc);border-radius:4px}
+.q-type{font-family:var(--fm);font-size:.56rem;color:var(--t3);text-transform:uppercase;letter-spacing:.13em;margin-bottom:.4rem}
+.q-term{font-size:1.55rem;font-weight:600;color:var(--t1);line-height:1.2;margin-bottom:.55rem}
+.q-prompt{font-size:.88rem;color:var(--t2);line-height:1.5}
+.q-prompt em{font-style:italic;color:var(--t1)}
+.q-eg{font-family:var(--fm);font-size:.78rem;color:var(--t2);margin-top:.5rem;padding:.5rem .65rem;background:var(--s2);border-radius:3px;line-height:1.55;border-left:2px solid var(--b2)}
+
+.opts{display:grid;gap:.4rem;margin-bottom:.5rem}
+.opts.cols2{grid-template-columns:1fr 1fr}
+.opt{font-family:var(--f);font-size:.88rem;line-height:1.5;color:var(--t1);background:var(--s1);border:1px solid var(--b2);border-radius:4px;padding:.7rem .85rem;cursor:pointer;text-align:left;transition:background .12s,border-color .12s}
+.opt:hover:not(:disabled){background:var(--s2);border-color:var(--sc)}
+.opt:disabled{cursor:not-allowed;pointer-events:none}
+.opt.correct{background:rgba(26,122,74,.06);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:rgba(184,48,48,.06);border-color:var(--no);color:var(--no);animation:shk .25s ease}
+.opt.reveal{background:rgba(26,122,74,.04);border-color:var(--ok);color:var(--ok);opacity:.6}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.fb{padding:.7rem .9rem;border-radius:4px;font-size:.8rem;line-height:1.55;opacity:0;transition:opacity .2s;margin-bottom:.5rem}
+.fb.show{opacity:1}
+.fb.ok{background:rgba(26,122,74,.06);border:1px solid rgba(26,122,74,.2);color:var(--ok)}
+.fb.no{background:rgba(184,48,48,.06);border:1px solid rgba(184,48,48,.2);color:var(--no)}
+.fb strong{font-weight:600}
+.fb .eg{font-family:var(--fm);font-size:.74rem;margin-top:.35rem;opacity:.8}
+
+.g-next{font-family:var(--fm);font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:var(--sc);border:none;width:100%;padding:.8rem;border-radius:4px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,transform .1s}
+.g-next.ready{opacity:1;pointer-events:all}
+.g-next:hover{opacity:.88}
+.g-next:active{transform:scale(.99)}
+
+.res{animation:gfade .35s ease}
+.res-tag{font-family:var(--fm);font-size:.56rem;text-transform:uppercase;letter-spacing:.13em;margin-bottom:.45rem}
+.res-score{font-size:4rem;font-weight:600;line-height:1;color:var(--t1)}
+.res-sub{font-family:var(--fm);font-size:.58rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-top:.2rem;margin-bottom:1.5rem}
+.mastery-block{background:var(--s1);border:1px solid var(--b1);border-radius:4px;padding:1rem 1.1rem;margin-bottom:1.1rem}
+.mb-head{display:flex;justify-content:space-between;font-family:var(--fm);font-size:.56rem;color:var(--t3);text-transform:uppercase;letter-spacing:.09em;margin-bottom:.75rem}
+.mb-bar{position:relative;height:5px}
+.mb-base{height:5px;background:var(--b1);border-radius:3px}
+.mb-old{position:absolute;top:0;left:0;height:5px;border-radius:3px;opacity:.25}
+.mb-new{position:absolute;top:0;left:0;height:5px;border-radius:3px;width:0;transition:width .75s ease .3s}
+.mb-vals{display:flex;justify-content:space-between;margin-top:.45rem;font-family:var(--fm);font-size:.62rem;color:var(--t3)}
+.xp-readout{text-align:center;margin:1rem 0 1.4rem}
+.xp-big{font-family:var(--fm);font-size:2.2rem;font-weight:600;color:var(--t1)}
+.xp-big-l{font-family:var(--fm);font-size:.56rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-top:.1rem}
+.cert-banner{border-radius:4px;padding:.85rem 1rem;margin-bottom:1.1rem;text-align:center;animation:cPop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes cPop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.cert-t{font-size:.9rem;font-weight:600;letter-spacing:.03em}
+.cert-s{font-family:var(--fm);font-size:.62rem;color:var(--t3);margin-top:.2rem}
+.res-acts{display:flex;gap:.55rem;margin-top:1.1rem}
+.btn-prim{flex:1;font-family:var(--fm);font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--bg);border:none;padding:.85rem;border-radius:4px;cursor:pointer;transition:opacity .15s,transform .1s}
+.btn-prim:hover{opacity:.88}
+.btn-prim:active{transform:scale(.98)}
+.btn-soft{font-family:var(--fm);font-size:.7rem;color:var(--t3);background:transparent;border:1px solid var(--b2);padding:.85rem 1.1rem;border-radius:4px;cursor:pointer;transition:color .15s,border-color .15s}
+.btn-soft:hover{color:var(--t1);border-color:var(--b2)}
+
+.xpf{position:fixed;font-family:var(--fm);font-size:.75rem;font-weight:600;pointer-events:none;animation:xpup .9s ease forwards;z-index:200;transform:translateX(-50%)}
+@keyframes xpup{0%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(-44px)}}
+.streak-pop{position:fixed;top:50%;left:50%;font-family:var(--fm);font-size:.9rem;font-weight:600;letter-spacing:.12em;padding:.5rem 1.3rem;border-radius:3px;pointer-events:none;animation:spop .95s ease forwards;z-index:300;text-transform:uppercase}
+@keyframes spop{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}60%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+
+@media(max-width:440px){
+  #wrap{padding:1.25rem .85rem 4rem}
+  .q-term{font-size:1.25rem}
+  .opt{font-size:.82rem;padding:.62rem .75rem}
+  .res-score{font-size:3rem}
+}
+</style>
+</head>
+<body>
+<div id="wrap"></div>
+<script>
+// ─────────────────────────────────────────────
+// SKILL DEFINITIONS
+// ─────────────────────────────────────────────
+const SKILLS={
+  pos:    {id:'pos',    name:'Parts of Speech',      sub:'Noun, verb, adjective and more', icon:'A',  col:'#2a5caa', timed:true},
+  anat:   {id:'anat',  name:'Sentence Anatomy',      sub:'Subject, predicate, clause',    icon:'◈',  col:'#7a3a9a', timed:true},
+  clause: {id:'clause',name:'Clauses & Conjunctions', sub:'Independent, dependent, FANBOYS',icon:'⌥', col:'#1a7a4a', timed:true},
+  sent:   {id:'sent',  name:'Sentence Types',         sub:'Simple, compound, complex',     icon:'¶',  col:'#c45a10', timed:false},
+  prob:   {id:'prob',  name:'Grammar Problems',       sub:'Splice, modifier, agreement',   icon:'!',  col:'#b83030', timed:false},
+  lit:    {id:'lit',   name:'Literary Terms',         sub:'Simile, metaphor, irony…',      icon:'~',  col:'#8a6a00', timed:false},
+  rhetoric:{id:'rhetoric',name:'Rhetorical Devices', sub:'Anaphora, chiasmus, epistrophe', icon:'∴', col:'#4a7a5a', timed:false},
+};
+
+const SKILL_GROUPS=[
+  {label:'FOUNDATIONS',ids:['pos','anat','clause']},
+  {label:'SENTENCES',ids:['sent','prob']},
+  {label:'LITERARY & RHETORICAL',ids:['lit','rhetoric']},
+];
+
+const DRAIN_SPEEDS={slow:9000,med:6500,fast:4000};
+const CERT_THRESH=85;
+
+// ─────────────────────────────────────────────
+// QUESTION BANK
+// Types: def (what does X mean), id (what is X an example of), eg (which is an example of X), yn (true/false)
+// ─────────────────────────────────────────────
+const BANK=[
+
+// ══ PARTS OF SPEECH ══
+{sk:'pos',lv:1,type:'def',
+ term:'Noun',prompt:'A noun is...',
+ opts:['A person, place, thing, or idea','A word that describes an action','A word that modifies a verb','A word that connects two clauses'],ans:0,
+ ex:'Rain, city, grief, Tuesday — all nouns. If you can put "the" in front of it, it\'s probably a noun.'},
+{sk:'pos',lv:1,type:'id',
+ term:'"She ran quickly."',prompt:'Which word is the verb?',
+ opts:['She','ran','quickly','—'],ans:1,cols:2,
+ ex:'"Ran" is the action being performed. Verbs describe actions, states, or occurrences.'},
+{sk:'pos',lv:1,type:'id',
+ term:'"The cold rain fell."',prompt:'Which word is the adjective?',
+ opts:['The','cold','rain','fell'],ans:1,cols:2,
+ ex:'"Cold" modifies (describes) the noun "rain." Adjectives describe nouns.'},
+{sk:'pos',lv:1,type:'id',
+ term:'"She sang beautifully."',prompt:'Which word is the adverb?',
+ opts:['She','sang','beautifully','—'],ans:2,cols:2,
+ ex:'"Beautifully" modifies the verb "sang" — it tells us how she sang. Adverbs modify verbs, adjectives, or other adverbs.'},
+{sk:'pos',lv:1,type:'def',
+ term:'Adjective',prompt:'An adjective is...',
+ opts:['A word that modifies a noun or pronoun','A word that describes an action','A word that joins clauses','A person, place, or thing'],ans:0,
+ ex:'"Broken," "cold," "last," "empty" — adjectives. They answer: what kind? which one? how many?'},
+{sk:'pos',lv:1,type:'def',
+ term:'Adverb',prompt:'An adverb modifies...',
+ opts:['Nouns and pronouns','Verbs, adjectives, or other adverbs','Only verbs','Only adjectives'],ans:1,
+ ex:'Adverbs often end in -ly (quietly, slowly) but not always (very, never, here, almost).'},
+{sk:'pos',lv:1,type:'eg',
+ term:'Pronoun',prompt:'Which of these is a pronoun?',
+ opts:['quickly','she','walked','beautiful'],ans:1,cols:2,
+ ex:'"She" stands in for a noun (a person\'s name). Pronouns replace nouns: I, you, he, she, it, we, they, me, him, her, them.'},
+{sk:'pos',lv:1,type:'id',
+ term:'"He walked through the door."',prompt:'Which word is a preposition?',
+ opts:['He','walked','through','door'],ans:2,cols:2,
+ ex:'"Through" shows the relationship between "walked" and "door." Prepositions express location, direction, time, or relationship: in, on, at, through, under, after, before.'},
+{sk:'pos',lv:1,type:'def',
+ term:'Conjunction',prompt:'A conjunction is...',
+ opts:['A word that describes an action','A word that connects words, phrases, or clauses','A word that modifies a noun','A word that replaces a noun'],ans:1,
+ ex:'"And," "but," "or," "because," "although" — all conjunctions. They join things together.'},
+{sk:'pos',lv:1,type:'eg',
+ term:'Conjunction',prompt:'Which of these is a conjunction?',
+ opts:['slowly','beautiful','but','run'],ans:2,cols:2,
+ ex:'"But" connects two contrasting ideas. Other conjunctions: and, or, because, although, when, if, since.'},
+{sk:'pos',lv:2,type:'id',
+ term:'"The tired dog slept quietly."',prompt:'Identify all the adjectives.',
+ opts:['tired only','quiet only','tired and quiet','The and tired'],ans:0,
+ ex:'"Tired" modifies "dog." "Quietly" looks like it could be an adjective but it ends in -ly and modifies the verb "slept" — it\'s an adverb. "The" is an article, a special kind of adjective, but in grammar we usually count content adjectives.'},
+{sk:'pos',lv:2,type:'def',
+ term:'Article',prompt:'Articles (a, an, the) are a special type of...',
+ opts:['Pronoun','Conjunction','Adjective','Adverb'],ans:2,
+ ex:'"The" (definite article) and "a/an" (indefinite articles) are adjectives that indicate whether a noun is specific or general.'},
+{sk:'pos',lv:2,type:'id',
+ term:'"She left because she was afraid."',prompt:'"Because" is what type of word?',
+ opts:['Preposition','Conjunction','Adverb','Adjective'],ans:1,
+ ex:'"Because" connects the two clauses. Specifically it\'s a subordinating conjunction — it makes one clause depend on the other.'},
+{sk:'pos',lv:2,type:'eg',
+ term:'Preposition',prompt:'Which is a preposition?',
+ opts:['run','beautiful','after','quietly'],ans:2,cols:2,
+ ex:'"After" shows a time relationship. Prepositions: in, on, at, under, over, through, between, after, before, during, since, until.'},
+{sk:'pos',lv:2,type:'def',
+ term:'Interjection',prompt:'An interjection is...',
+ opts:['A word joining clauses','A word expressing sudden feeling, often followed by an exclamation point','A word modifying a verb','A word replacing a noun'],ans:1,
+ ex:'"Oh!" "Wow." "Damn." "Well…" — interjections express emotion or reaction. They\'re grammatically independent of the rest of the sentence.'},
+{sk:'pos',lv:2,type:'id',
+ term:'"Oh, that\'s interesting."',prompt:'"Oh" is what part of speech?',
+ opts:['Adjective','Adverb','Conjunction','Interjection'],ans:3,
+ ex:'"Oh" expresses a reaction. Interjection — grammatically detached from the sentence.'},
+
+// ══ SENTENCE ANATOMY ══
+{sk:'anat',lv:1,type:'def',
+ term:'Subject',prompt:'The subject of a sentence is...',
+ opts:['The action being performed','Who or what the sentence is about','The object receiving the action','The word that modifies the verb'],ans:1,
+ ex:'"Rain falls." — "Rain" is the subject. "She sang." — "She" is the subject. Find the subject by asking: who or what is doing (or being) something?'},
+{sk:'anat',lv:1,type:'def',
+ term:'Predicate',prompt:'The predicate of a sentence is...',
+ opts:['The subject plus all its modifiers','Everything in the sentence except the subject','Only the main verb','The object of the sentence'],ans:1,
+ ex:'In "The rain fell hard," the subject is "The rain" and the predicate is "fell hard." The predicate contains the verb and everything attached to it.'},
+{sk:'anat',lv:1,type:'id',
+ term:'"The old dog barked loudly."',prompt:'What is the subject?',
+ opts:['The old dog','barked','loudly','barked loudly'],ans:0,
+ ex:'"The old dog" — the full noun phrase is the subject. Don\'t leave out the article and adjective.'},
+{sk:'anat',lv:1,type:'def',
+ term:'Object',prompt:'The object of a sentence receives...',
+ opts:['The subject','The action of the verb','The modifier','The conjunction'],ans:1,
+ ex:'"She broke the glass." — "the glass" is the object. It receives the action of "broke." Ask: broke what? The glass.'},
+{sk:'anat',lv:1,type:'id',
+ term:'"He wrote the letter."',prompt:'What is the object?',
+ opts:['He','wrote','the letter','wrote the letter'],ans:2,
+ ex:'"The letter" receives the action of "wrote." Wrote what? The letter. That\'s the object.'},
+{sk:'anat',lv:1,type:'def',
+ term:'Phrase',prompt:'A phrase is...',
+ opts:['A complete sentence with a subject and verb','A group of words without a subject-verb pair','Two independent clauses joined together','A dependent clause'],ans:1,
+ ex:'"In the rain," "at midnight," "the old house" — all phrases. They\'re groups of words that function together but lack a complete subject-verb pair.'},
+{sk:'anat',lv:1,type:'def',
+ term:'Clause',prompt:'A clause is...',
+ opts:['Any group of words','A group of words containing both a subject and a verb','A sentence with two subjects','A phrase with a preposition'],ans:1,
+ ex:'"She sang" — clause (has subject + verb). "In the dark" — phrase (no verb). Every sentence contains at least one clause.'},
+{sk:'anat',lv:1,type:'eg',
+ term:'Clause',prompt:'Which of these is a clause?',
+ opts:['in the morning','she called','at midnight','the cold rain'],ans:1,cols:2,
+ ex:'"She called" has a subject (she) and a verb (called). The others are phrases — no subject-verb pair.'},
+{sk:'anat',lv:2,type:'id',
+ term:'"The last train left at midnight."',prompt:'Identify the predicate.',
+ opts:['The last train','left','left at midnight','at midnight'],ans:2,
+ ex:'"Left at midnight" — the verb plus everything attached to it. The predicate is everything the subject does or is.'},
+{sk:'anat',lv:2,type:'def',
+ term:'Modifier',prompt:'A modifier is...',
+ opts:['The main verb of a sentence','A word or phrase that describes or limits another word','The subject of a sentence','A conjunction'],ans:1,
+ ex:'"Cold rain." — "cold" modifies "rain." "She sang quietly." — "quietly" modifies "sang." Modifiers add information.'},
+{sk:'anat',lv:2,type:'eg',
+ term:'Modifier',prompt:'Which word is the modifier in this sentence?',
+ opts:['She','sang','the','haunting'],ans:3,
+ ex:'"Haunting" modifies the noun it\'s attached to — it describes it. Modifiers can be adjectives, adverbs, or phrases.'},
+{sk:'anat',lv:2,type:'def',
+ term:'Predicate',prompt:'The simple predicate is...',
+ opts:['The subject of the sentence','Just the main verb (without its objects or modifiers)','The complete verb phrase including objects','The object of the sentence'],ans:1,
+ ex:'In "She quietly sang the old song," the simple predicate is just "sang." The complete predicate is "quietly sang the old song."'},
+
+// ══ CLAUSES & CONJUNCTIONS ══
+{sk:'clause',lv:1,type:'def',
+ term:'Independent Clause',prompt:'An independent clause...',
+ opts:['Depends on another clause to make sense','Can stand alone as a complete sentence','Always starts with "because" or "although"','Has no verb'],ans:1,
+ ex:'"She left." Complete. Makes sense alone. Independent clause. Every sentence must have at least one.'},
+{sk:'clause',lv:1,type:'def',
+ term:'Dependent Clause',prompt:'A dependent clause...',
+ opts:['Can stand alone as a sentence','Cannot stand alone — it needs an independent clause to complete the thought','Has two verbs','Starts with a coordinating conjunction'],ans:1,
+ ex:'"Because she was tired" — that\'s not a complete thought. It depends on something else: "Because she was tired, she left." The "because" creates the dependency.'},
+{sk:'clause',lv:1,type:'eg',
+ term:'Independent Clause',prompt:'Which of these is an independent clause?',
+ opts:['when she left','although it was cold','she left','because of the rain'],ans:2,cols:2,
+ ex:'"She left" — subject + verb + complete thought. The others all begin with subordinating words that create dependency.'},
+{sk:'clause',lv:1,type:'eg',
+ term:'Dependent Clause',prompt:'Which of these is a dependent clause?',
+ opts:['she called','the door closed','rain fell','because she called'],ans:3,cols:2,
+ ex:'"Because she called" — "because" makes this clause lean on something else. Dependent.'},
+{sk:'clause',lv:1,type:'def',
+ term:'Subordinating Conjunction',prompt:'A subordinating conjunction...',
+ opts:['Joins two independent clauses as equals','Introduces a dependent clause and connects it to an independent clause','Replaces a noun','Modifies a verb'],ans:1,
+ ex:'"Because," "although," "when," "if," "since," "while," "unless," "after," "before" — all subordinating conjunctions. They put one clause below the other in importance.'},
+{sk:'clause',lv:1,type:'eg',
+ term:'Subordinating Conjunction',prompt:'Which word is a subordinating conjunction?',
+ opts:['and','but','although','or'],ans:2,cols:2,
+ ex:'"Although" introduces a dependent clause. "And," "but," "or" are coordinating conjunctions — they join equals.'},
+{sk:'clause',lv:1,type:'def',
+ term:'FANBOYS',prompt:'FANBOYS is an acronym for the seven...',
+ opts:['Types of nouns','Coordinating conjunctions','Subordinating conjunctions','Types of clauses'],ans:1,
+ ex:'For, And, Nor, But, Or, Yet, So. These join two independent clauses when used with a comma: "She sang, and he wept." They connect equals — unlike subordinating conjunctions.'},
+{sk:'clause',lv:1,type:'eg',
+ term:'Coordinating Conjunction',prompt:'Which is a coordinating conjunction (FANBOYS)?',
+ opts:['because','although','when','but'],ans:3,cols:2,
+ ex:'"But" is in FANBOYS. It joins two independent clauses as equals: "She tried, but it failed." "Because," "although," and "when" are subordinating.'},
+{sk:'clause',lv:2,type:'id',
+ term:'"She left because she was tired."',prompt:'"Because she was tired" is...',
+ opts:['An independent clause','A dependent clause','A phrase','A sentence'],ans:1,
+ ex:'"Because" is a subordinating conjunction. "Because she was tired" cannot stand alone — it\'s dependent on "she left" to make a complete thought.'},
+{sk:'clause',lv:2,type:'id',
+ term:'"He stayed, but she left."',prompt:'"But" here is...',
+ opts:['A subordinating conjunction','A preposition','A coordinating conjunction','An adverb'],ans:2,
+ ex:'"But" is in FANBOYS — coordinating conjunctions. "He stayed" and "she left" are both independent clauses. "But" joins them as equals.'},
+{sk:'clause',lv:2,type:'id',
+ term:'"Although it rained, they stayed."',prompt:'Which part is the dependent clause?',
+ opts:['Although it rained','they stayed','it rained','Although'],ans:0,
+ ex:'"Although it rained" — "although" subordinates this clause. It can\'t stand alone. "They stayed" is the independent clause.'},
+{sk:'clause',lv:2,type:'eg',
+ term:'',prompt:'Which sentence uses a subordinating conjunction correctly?',
+ opts:['She left, and I stayed.','She left because she was tired.','She left, but I stayed.','She left, for I stayed.'],ans:1,
+ ex:'"Because" is a subordinating conjunction introducing a dependent clause. The others all use coordinating conjunctions (FANBOYS) joining two independent clauses.'},
+
+// ══ SENTENCE TYPES ══
+{sk:'sent',lv:1,type:'def',
+ term:'Simple Sentence',prompt:'A simple sentence contains...',
+ opts:['Two independent clauses','One independent clause and one dependent clause','One independent clause only','At least one dependent clause'],ans:2,
+ ex:'"She sang." "The rain fell." "Old letters burn." One subject, one predicate, complete thought. Nothing more.'},
+{sk:'sent',lv:1,type:'def',
+ term:'Compound Sentence',prompt:'A compound sentence contains...',
+ opts:['One independent clause','Two or more independent clauses joined by a coordinating conjunction or semicolon','One independent and one dependent clause','Only dependent clauses'],ans:1,
+ ex:'"She sang and he wept." Two independent clauses joined by "and." Either clause could stand alone. Compound.'},
+{sk:'sent',lv:1,type:'def',
+ term:'Complex Sentence',prompt:'A complex sentence contains...',
+ opts:['Two independent clauses','Only phrases, no clauses','One independent clause and at least one dependent clause','Three or more independent clauses'],ans:2,
+ ex:'"She sang because she was afraid." "She sang" = independent. "Because she was afraid" = dependent. One of each = complex.'},
+{sk:'sent',lv:1,type:'def',
+ term:'Fragment',prompt:'A sentence fragment is...',
+ opts:['A sentence with too many words','A group of words that lacks a complete subject-verb combination or complete thought','A compound sentence without a conjunction','A sentence starting with "and" or "but"'],ans:1,
+ ex:'"When the lights go out." "Running through the dark." "The answer." — all fragments. Something is missing: a subject, a verb, or the ability to stand alone.'},
+{sk:'sent',lv:1,type:'eg',
+ term:'Simple Sentence',prompt:'Which is a simple sentence?',
+ opts:['She sang and he wept.','Although she tried, she failed.','She sang.','When the music stopped.'],ans:2,cols:2,
+ ex:'"She sang" — one subject, one verb, complete thought. Nothing more. Simple.'},
+{sk:'sent',lv:1,type:'eg',
+ term:'Fragment',prompt:'Which is a fragment?',
+ opts:['She left.','She left and he stayed.','Because she left.','She left because she was tired.'],ans:2,cols:2,
+ ex:'"Because she left" — begins with a subordinating conjunction, has no independent clause to complete it. Fragment.'},
+{sk:'sent',lv:1,type:'eg',
+ term:'Compound Sentence',prompt:'Which is a compound sentence?',
+ opts:['She sang.','She sang because she was nervous.','She sang, and he cried.','When she sang, the room went quiet.'],ans:2,
+ ex:'"She sang, and he cried" — two independent clauses joined by "and." Both could stand alone. Compound.'},
+{sk:'sent',lv:1,type:'eg',
+ term:'Complex Sentence',prompt:'Which is a complex sentence?',
+ opts:['She sang.','She sang and he cried.','She sang because she was afraid.','Because she sang.'],ans:2,
+ ex:'"She sang because she was afraid" — one independent clause + one dependent clause. Complex.'},
+{sk:'sent',lv:2,type:'def',
+ term:'Run-on Sentence',prompt:'A run-on sentence is...',
+ opts:['Any very long sentence','Two or more independent clauses joined without proper punctuation or conjunction','A sentence with a dangling modifier','A sentence fragment'],ans:1,
+ ex:'"She sang he cried" — two independent clauses with nothing between them. Run-on. This includes comma splices (joined with just a comma) and fused sentences (joined with nothing).'},
+{sk:'sent',lv:2,type:'eg',
+ term:'Run-on',prompt:'Which is a run-on sentence?',
+ opts:['She sang; he cried.','She sang, and he cried.','She sang, he cried.','She sang. He cried.'],ans:2,
+ ex:'"She sang, he cried" — two independent clauses joined only by a comma. That\'s a comma splice, which is a type of run-on. Fix: add a conjunction after the comma, or use a semicolon.'},
+
+// ══ GRAMMAR PROBLEMS ══
+{sk:'prob',lv:1,type:'def',
+ term:'Comma Splice',prompt:'A comma splice is...',
+ opts:['Using a comma before "and" or "but"','Joining two independent clauses with only a comma, no conjunction','Forgetting a comma after an introductory clause','Using too many commas'],ans:1,
+ ex:'"She sang, he wept." — comma splice. "She sang, and he wept." — correct (added conjunction). "She sang; he wept." — correct (semicolon). Two complete thoughts need more than a comma to connect them.'},
+{sk:'prob',lv:1,type:'eg',
+ term:'Comma Splice',prompt:'Which sentence contains a comma splice?',
+ opts:['She sang, and he wept.','She sang, he wept.','She sang; he wept.','She sang. He wept.'],ans:1,
+ ex:'"She sang, he wept" — two independent clauses joined by only a comma. Comma splice. All other options use a correct joining method.'},
+{sk:'prob',lv:1,type:'def',
+ term:'Dangling Modifier',prompt:'A dangling modifier is...',
+ opts:['An adjective placed after a noun','A modifying phrase whose intended subject is missing from the sentence','An adverb placed at the start of a sentence','Two modifiers that contradict each other'],ans:1,
+ ex:'"Walking home, the rain was cold." Who was walking? The rain? That\'s a dangle — the modifier "walking home" has no subject to attach to. Fix: "Walking home, she felt the cold rain."'},
+{sk:'prob',lv:1,type:'eg',
+ term:'Dangling Modifier',prompt:'Which sentence contains a dangling modifier?',
+ opts:['Walking home, she got soaked.','Walking home, the rain started.','She walked home in the rain.','The rain began while she walked home.'],ans:1,
+ ex:'"Walking home, the rain started" — who was walking? Grammatically, "the rain." Dangling modifier. In option A, "she" is correctly doing the walking.'},
+{sk:'prob',lv:1,type:'def',
+ term:'Subject-Verb Agreement',prompt:'Subject-verb agreement means...',
+ opts:['The subject and verb must match in number (singular/plural)','The subject must come before the verb','The verb must be in the past tense','The subject and object must be the same person'],ans:0,
+ ex:'"The dog barks." (singular) "The dogs bark." (plural). The verb form changes based on whether the subject is singular or plural. Errors happen when the subject and verb are separated: "The box of letters are..." should be "is" — the subject is "box," not "letters."'},
+{sk:'prob',lv:1,type:'eg',
+ term:'Subject-Verb Agreement',prompt:'Which sentence has correct subject-verb agreement?',
+ opts:['The group of singers are performing.','The group of singers is performing.','The singers is performing.','The singer are performing.'],ans:1,
+ ex:'"The group" is the subject (singular). Ignore "of singers" — the verb agrees with "group," not "singers." "The group is performing."'},
+{sk:'prob',lv:2,type:'def',
+ term:'Misplaced Modifier',prompt:'A misplaced modifier is...',
+ opts:['A modifier with no subject','A modifier that is in the wrong position in the sentence, making it seem to modify the wrong word','A modifier that contradicts the noun','An adjective used as an adverb'],ans:1,
+ ex:'"She almost drove her kids to school every day." — Did she almost drive, or did she drive almost every day? "Almost" is misplaced. Fix: "She drove her kids to school almost every day."'},
+{sk:'prob',lv:2,type:'eg',
+ term:'Misplaced Modifier',prompt:'Which sentence has the modifier in the right place?',
+ opts:['He only eats fish on Fridays.','He eats only fish on Fridays.','He eats fish on only Fridays.','Only he eats fish on Fridays.'],ans:1,
+ ex:'"He eats only fish on Fridays" — "only" modifies "fish," which is what we mean. In the other versions, "only" is placed where it modifies the wrong element.'},
+{sk:'prob',lv:2,type:'def',
+ term:'Parallel Structure',prompt:'Parallel structure means...',
+ opts:['All sentences in a paragraph are the same length','Items in a list or series are in the same grammatical form','The subject and verb agree in number','The modifier is placed next to what it modifies'],ans:1,
+ ex:'"She loved singing, dancing, and to write songs." — broken. Mix of gerunds (singing, dancing) and infinitive (to write). Fix: "She loved singing, dancing, and writing songs." All three match.'},
+{sk:'prob',lv:2,type:'eg',
+ term:'Parallel Structure',prompt:'Which sentence uses parallel structure correctly?',
+ opts:['She liked to sing, dancing, and the writing of songs.','She liked singing, to dance, and write.','She liked singing, dancing, and writing.','She liked to sing, to dance, and writing.'],ans:2,
+ ex:'"Singing, dancing, and writing" — three gerunds, perfectly parallel. All other options mix forms.'},
+
+// ══ LITERARY TERMS ══
+{sk:'lit',lv:1,type:'def',
+ term:'Simile',prompt:'A simile compares two things using...',
+ opts:['A direct equation (is, are, was)','The words "like" or "as"','Personification','Exaggeration'],ans:1,
+ ex:'"Her voice is like honey." "He moves as slow as winter." The comparison is explicit — "like" or "as" signals it. Remove those words and you have a metaphor.'},
+{sk:'lit',lv:1,type:'def',
+ term:'Metaphor',prompt:'A metaphor...',
+ opts:['Uses "like" or "as" to compare','Directly states one thing IS another thing','Gives human qualities to objects','Exaggerates for effect'],ans:1,
+ ex:'"Her voice is honey." "Life is a highway." "Time is a thief." No "like" or "as" — the equation is direct. The two things ARE each other.'},
+{sk:'lit',lv:1,type:'eg',
+ term:'Simile',prompt:'Which is a simile?',
+ opts:['Grief is a stone.','Grief fell like a stone.','The stone of grief.','Stonelike grief.'],ans:1,
+ ex:'"Grief fell like a stone" — the word "like" makes it a simile. "Grief is a stone" is a metaphor (direct equation).'},
+{sk:'lit',lv:1,type:'eg',
+ term:'Metaphor',prompt:'Which is a metaphor?',
+ opts:['She ran like the wind.','The wind howled sadly.','She was the wind.','As windy as a storm.'],ans:2,
+ ex:'"She was the wind" — direct equation, no "like" or "as." Metaphor. "She ran like the wind" is a simile.'},
+{sk:'lit',lv:1,type:'def',
+ term:'Personification',prompt:'Personification is...',
+ opts:['A comparison using "like" or "as"','Attributing human qualities or actions to non-human things','Exaggerating for emotional effect','Describing one thing in terms of another domain'],ans:1,
+ ex:'"The wind whispered." "Time heals." "The trees reached toward the sky." Non-human things given human actions or qualities.'},
+{sk:'lit',lv:1,type:'def',
+ term:'Hyperbole',prompt:'Hyperbole is...',
+ opts:['Understating something for effect','Deliberate exaggeration for emphasis or effect','A comparison using "like" or "as"','A statement that means the opposite of what it says'],ans:1,
+ ex:'"I\'ve told you a million times." "She\'s the most beautiful person in the universe." Not meant literally — the exaggeration itself carries the meaning.'},
+{sk:'lit',lv:1,type:'def',
+ term:'Irony',prompt:'Irony is...',
+ opts:['Using "like" or "as" to compare','When the actual meaning is opposite to or different from the literal meaning','Exaggerating for effect','Repeating a word for emphasis'],ans:1,
+ ex:'"What lovely weather," she said, soaking wet. The words mean something different from what they say. Three types: verbal (saying the opposite), situational (what happens is opposite of expectations), dramatic (audience knows something characters don\'t).'},
+{sk:'lit',lv:1,type:'eg',
+ term:'Personification',prompt:'Which sentence uses personification?',
+ opts:['She moved like a ghost.','The fog crept across the floor.','He was a ghost of his former self.','The room felt ghostly.'],ans:1,
+ ex:'"The fog crept" — creeping is a human/animal action given to fog. Personification. "She moved like a ghost" is a simile. "He was a ghost" is a metaphor.'},
+{sk:'lit',lv:2,type:'def',
+ term:'Alliteration',prompt:'Alliteration is...',
+ opts:['The repetition of vowel sounds within words','The repetition of the same consonant sound at the beginning of nearby words','Words that sound like what they describe','A comparison using "like" or "as"'],ans:1,
+ ex:'"Peter Piper picked a peck." "Slow smoke slips." The same consonant sound starts nearby words — usually three or more in close proximity.'},
+{sk:'lit',lv:2,type:'def',
+ term:'Assonance',prompt:'Assonance is...',
+ opts:['Repetition of initial consonant sounds','Repetition of vowel sounds within nearby words','Words that sound like their meaning','Rhyme at the end of lines'],ans:1,
+ ex:'"The low road goes home slow." The /oʊ/ vowel repeats: low, road, goes, home, slow. It\'s an internal vowel echo — not full rhyme, not alliteration.'},
+{sk:'lit',lv:2,type:'def',
+ term:'Imagery',prompt:'Imagery in writing refers to...',
+ opts:['Only visual descriptions','Language that appeals to the senses (sight, sound, touch, taste, smell)','The use of metaphor only','Descriptions of abstract concepts'],ans:1,
+ ex:'"The cold metal burned her fingers. The air smelled of rust and rain." Imagery makes writing physical and concrete — it pulls readers into the sensory experience.'},
+{sk:'lit',lv:2,type:'def',
+ term:'Symbol',prompt:'A symbol is...',
+ opts:['Any object in a story','An object, character, or event that represents something beyond itself','A comparison using "like" or "as"','A form of exaggeration'],ans:1,
+ ex:'A dove = peace. A road = life\'s journey. The color red = passion or danger. Symbols carry layered meaning — they function on the literal level and the representational level simultaneously.'},
+{sk:'lit',lv:2,type:'def',
+ term:'Theme',prompt:'The theme of a work is...',
+ opts:['The subject or topic it\'s about','The central idea, message, or insight about life it explores','The sequence of events','The narrator\'s point of view'],ans:1,
+ ex:'Subject: "A song about loneliness." Theme: "Connection is impossible once trust is broken." The theme is the insight being made about the subject. It\'s what the work is really saying.'},
+{sk:'lit',lv:2,type:'def',
+ term:'Tone',prompt:'Tone in writing refers to...',
+ opts:['The volume and pace of reading','The writer\'s attitude toward the subject, conveyed through word choice','The emotional response of the reader','The setting of a story'],ans:1,
+ ex:'Elegiac, bitter, sardonic, tender, furious, wry — tone is the emotional color the writer brings to the material. Same subject, different tone = entirely different piece.'},
+{sk:'lit',lv:2,type:'def',
+ term:'Mood',prompt:'Mood in writing refers to...',
+ opts:['The writer\'s attitude toward the subject','The emotional atmosphere the work creates in the reader','The grammar form of a verb','The tempo of the writing'],ans:1,
+ ex:'Tone is what the writer feels. Mood is what the reader feels. A writer with a bitter tone about loss might create a melancholy mood in the reader.'},
+
+// ══ RHETORICAL DEVICES ══
+{sk:'rhetoric',lv:1,type:'def',
+ term:'Anaphora',prompt:'Anaphora is...',
+ opts:['Repetition of the same word or phrase at the END of successive clauses','Repetition of the same word or phrase at the START of successive clauses','A reversal of grammatical structure','Exaggeration for effect'],ans:1,
+ ex:'"I have a dream... I have a dream... I have a dream." "We shall fight... we shall fight... we shall fight." The phrase at the beginning repeats. Builds rhythm and emphasis.'},
+{sk:'rhetoric',lv:1,type:'def',
+ term:'Epistrophe',prompt:'Epistrophe is...',
+ opts:['Repetition at the START of successive clauses','Repetition at the END of successive clauses','A reversal of grammatical structure','A comparison without "like" or "as"'],ans:1,
+ ex:'"...of the people, by the people, for the people." "The people" repeats at the end of each unit. The mirror image of anaphora. Also called "epiphora."'},
+{sk:'rhetoric',lv:1,type:'eg',
+ term:'Anaphora',prompt:'Which is an example of anaphora?',
+ opts:['She came, she saw, she left.','Every night I wait. Every night I hope. Every night I sleep alone.','She was kind, she was cruel.','Ask not what your country can do for you.'],ans:1,
+ ex:'"Every night" repeated at the START of each clause. Anaphora. Option A uses repeated pronouns but not a full opening phrase. Option D is actually chiasmus.'},
+{sk:'rhetoric',lv:1,type:'eg',
+ term:'Epistrophe',prompt:'Which is an example of epistrophe?',
+ opts:['I came, I saw, I conquered.','Every night the same dream.','...of the people, by the people, for the people.','She loved and she lost.'],ans:2,
+ ex:'"The people" repeated at the END of each unit. Epistrophe.'},
+{sk:'rhetoric',lv:1,type:'def',
+ term:'Chiasmus',prompt:'Chiasmus is...',
+ opts:['Repetition at the start of clauses','Repetition at the end of clauses','A reversal of grammatical structure in successive clauses (A-B / B-A)','Exaggeration for effect'],ans:2,
+ ex:'"Ask not what your country can do for YOU — ask what YOU can do for your country." The structure flips: [country → you] becomes [you → country]. Creates a sense of balance and inevitability.'},
+{sk:'rhetoric',lv:1,type:'eg',
+ term:'Chiasmus',prompt:'Which is an example of chiasmus?',
+ opts:['She came, she saw, she left.','Every night I wait, every night I hope.','Fair is foul, and foul is fair.','She sang because she was afraid.'],ans:2,
+ ex:'"Fair is foul / foul is fair" — the two words exchange positions. A-B becomes B-A. Classic chiasmus.'},
+{sk:'rhetoric',lv:2,type:'def',
+ term:'Antithesis',prompt:'Antithesis is...',
+ opts:['Repetition of a phrase for emphasis','Placing contrasting ideas side by side in parallel structure','A comparison using "like" or "as"','Repetition at the end of clauses'],ans:1,
+ ex:'"It was the best of times, it was the worst of times." Two opposing ideas in balanced, parallel structure. The contrast is the point.'},
+{sk:'rhetoric',lv:2,type:'def',
+ term:'Anadiplosis',prompt:'Anadiplosis is...',
+ opts:['Repetition at the start of clauses','Repetition at the end of clauses','Repeating the last word of one clause as the first word of the next, creating a chain','A reversal of grammatical structure'],ans:2,
+ ex:'"Fear leads to anger. Anger leads to hate. Hate leads to suffering." The last word of each clause becomes the first of the next. A chain reaction in language.'},
+{sk:'rhetoric',lv:2,type:'eg',
+ term:'Anadiplosis',prompt:'Which is an example of anadiplosis?',
+ opts:['She came. She saw. She left.','I lost her. I lost everything. I lost myself.','I loved and lost. Lost and learned. Learned and left.','Every night the same dream. Every dream the same end.'],ans:2,
+ ex:'"Loved and lost / Lost and learned / Learned and left" — each unit\'s final word becomes the first of the next. A chain. Anadiplosis.'},
+{sk:'rhetoric',lv:2,type:'def',
+ term:'Understatement',prompt:'Understatement is...',
+ opts:['Exaggeration for effect','Deliberate downplaying of something for ironic or humorous effect','A comparison using "like" or "as"','Repeating a word at the start of clauses'],ans:1,
+ ex:'"It\'s just a scratch" (said with a broken arm). "The Titanic had a bit of a rough night." Deliberate minimization — the gap between what\'s said and what\'s true is the point. Often used for dark humor or irony.'},
+];
+
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+function defaultState(){
+  const skills={};
+  Object.keys(SKILLS).forEach(id=>{
+    skills[id]={mastery:0,lv:1,seen:{},correct:{},streak:0,sessions:0};
+  });
+  return{xp:0,drainSpeed:'med',skills};
+}
+function loadState(){
+  try{const d=localStorage.getItem('wordlab_v1');return d?{...defaultState(),...JSON.parse(d)}:defaultState();}
+  catch(e){return defaultState();}
+}
+function saveState(){localStorage.setItem('wordlab_v1',JSON.stringify(STATE));}
+let STATE=loadState();
+
+// ─────────────────────────────────────────────
+// SPACED REPETITION
+// ─────────────────────────────────────────────
+function getQsForSkill(skId,count=8){
+  const sk=STATE.skills[skId];
+  const pool=BANK.filter(q=>q.sk===skId&&q.lv<=Math.min(sk.lv+1,4));
+  function weight(q){
+    const key=BANK.indexOf(q).toString();
+    const seen=sk.seen[key]||0;
+    const cor=sk.correct[key]||0;
+    if(seen===0)return 10;
+    const acc=cor/seen;
+    if(acc<0.5)return 8;
+    if(acc<0.75)return 5;
+    return 2;
+  }
+  let weighted=[];
+  pool.forEach(q=>{const w=weight(q);for(let i=0;i<w;i++)weighted.push(q);});
+  for(let i=weighted.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[weighted[i],weighted[j]]=[weighted[j],weighted[i]];}
+  const seenSet=new Set();const result=[];
+  for(const q of weighted){if(!seenSet.has(q)&&result.length<count){seenSet.add(q);result.push(q);}}
+  if(result.length<3)return BANK.filter(q=>q.sk===skId).slice(0,8);
+  return result;
+}
+
+// ─────────────────────────────────────────────
+// MASTERY
+// ─────────────────────────────────────────────
+function recordAnswer(skId,q,correct){
+  const sk=STATE.skills[skId];
+  const key=BANK.indexOf(q).toString();
+  sk.seen[key]=(sk.seen[key]||0)+1;
+  if(correct)sk.correct[key]=(sk.correct[key]||0)+1;
+  const lvQs=BANK.filter(qq=>qq.sk===skId&&qq.lv<=sk.lv);
+  let totalSeen=0,totalCor=0;
+  lvQs.forEach(qq=>{const k=BANK.indexOf(qq).toString();totalSeen+=(sk.seen[k]||0);totalCor+=(sk.correct[k]||0);});
+  if(totalSeen>0){
+    const raw=(totalCor/totalSeen)*100;
+    sk.mastery=Math.max(0,Math.min(100,sk.mastery*.65+raw*.35));
+  }
+  if(sk.mastery>=[0,25,50,75][Math.min(sk.lv-1,3)]&&sk.lv<4)sk.lv=Math.min(4,sk.lv+1);
+  saveState();
+}
+function calcXP(correct,streak){if(!correct)return 0;return 10+(streak>=5?15:streak>=3?8:0);}
+function getMasteryLabel(m){
+  if(m>=85)return'Certified';if(m>=65)return'Advanced';if(m>=45)return'Proficient';
+  if(m>=25)return'Developing';if(m>=10)return'Learning';return'Novice';
+}
+
+// ─────────────────────────────────────────────
+// DRAIN
+// ─────────────────────────────────────────────
+let drainTimer=null,autoAdvTimer=null,answered=false;
+
+function startDrain(dur){
+  const bar=document.getElementById('drain-bar');
+  if(!bar)return;
+  bar.style.transition='none';bar.style.width='100%';bar.offsetWidth;
+  requestAnimationFrame(()=>{
+    bar.style.transition=`width ${dur/1000}s linear`;
+    bar.style.width='0%';
+  });
+  drainTimer=setTimeout(()=>{if(!answered)handleTimeout();},dur);
+}
+function stopDrain(){
+  if(drainTimer){clearTimeout(drainTimer);drainTimer=null;}
+  const bar=document.getElementById('drain-bar');
+  if(bar){const w=getComputedStyle(bar).width;bar.style.transition='none';bar.style.width=w;}
+}
+function handleTimeout(){
+  answered=true;
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const q=SESSION.questions[SESSION.idx];
+  document.querySelectorAll('.opt').forEach((b,i)=>{if(i===q.ans)b.classList.add('reveal');});
+  SESSION.streak=0;
+  recordAnswer(SESSION.skId,q,false);
+  const fb=document.getElementById('fb');
+  fb.className='fb no show';
+  fb.innerHTML=`<strong>Time.</strong> ${q.ex}`;
+  autoAdvTimer=setTimeout(()=>nextQuestion(),5500);
+}
+function clearTimers(){
+  if(drainTimer){clearTimeout(drainTimer);drainTimer=null;}
+  if(autoAdvTimer){clearTimeout(autoAdvTimer);autoAdvTimer=null;}
+}
+
+// ─────────────────────────────────────────────
+// SESSION
+// ─────────────────────────────────────────────
+let SESSION={};
+
+function startSession(skId){
+  clearTimers();
+  SESSION={skId,questions:getQsForSkill(skId,8),idx:0,streak:0,correct:0,xpEarned:0,masteryBefore:STATE.skills[skId].mastery};
+  setCSSVar('--sc',SKILLS[skId].col);
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answered=false;
+  const skId=SESSION.skId;
+  const s=SKILLS[skId];
+  const q=SESSION.questions[SESSION.idx];
+  const total=SESSION.questions.length;
+  const isTimed=s.timed;
+  const sc=SESSION.streak;
+  const streakClass=sc>=5?'fire':sc>=3?'hot':sc>=1?'warm':'cold';
+  const streakLabel=sc>0?`${sc}×`:'—';
+  const streakStyle=sc>=3?`color:var(--bg);background:${s.col};border-color:${s.col}`:`color:${s.col};border-color:${s.col}`;
+
+  document.getElementById('wrap').innerHTML=`
+  <div class="gv">
+    <div class="g-nav">
+      <button class="g-back" onclick="backToHub()">← Back</button>
+      <div class="g-meta">
+        <span class="g-prog">${SESSION.idx+1} / ${total}</span>
+        <span class="g-streak ${streakClass}" style="${sc>0?streakStyle:''}">STREAK ${streakLabel}</span>
+      </div>
+    </div>
+    ${isTimed?`<div class="drain-wrap"><div class="drain-bar" id="drain-bar" style="background:${s.col}"></div></div>`:''}
+    <div class="q-card${isTimed?'':' notimed'}" style="${isTimed?'':'border-top-color:'+s.col}">
+      <div class="q-type">${s.name} · ${q.type==='def'?'Definition':q.type==='id'?'Identify':q.type==='eg'?'Example':'True/False'}</div>
+      ${q.term?`<div class="q-term">${q.term}</div>`:''}
+      <div class="q-prompt">${q.prompt}</div>
+    </div>
+    <div class="opts${q.cols===2?' cols2':''}" id="opts">
+      ${q.opts.map((o,i)=>`<button class="opt" onclick="handleAnswer(${i})">${o}</button>`).join('')}
+    </div>
+    <div class="fb" id="fb"></div>
+    ${isTimed?'':`<button class="g-next" id="g-next" onclick="nextQuestion()">${SESSION.idx+1>=total?'See Results →':'Next →'}</button>`}
+  </div>`;
+
+  if(isTimed)setTimeout(()=>startDrain(DRAIN_SPEEDS[STATE.drainSpeed||'med']),60);
+}
+
+function handleAnswer(chosen){
+  if(answered)return;
+  answered=true;
+  const skId=SESSION.skId;
+  const s=SKILLS[skId];
+  const isTimed=s.timed;
+  if(isTimed)stopDrain();
+  const q=SESSION.questions[SESSION.idx];
+  const correct=chosen===q.ans;
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  document.querySelectorAll('.opt').forEach((b,i)=>{
+    if(i===q.ans)b.classList.add(correct?'correct':'reveal');
+    else if(i===chosen&&!correct)b.classList.add('wrong');
+  });
+  if(correct){SESSION.streak++;SESSION.correct++;}else{SESSION.streak=0;}
+  const xp=calcXP(correct,SESSION.streak);
+  SESSION.xpEarned+=xp;STATE.xp+=xp;
+  recordAnswer(skId,q,correct);
+  if(xp>0)showXPFloat(xp);
+  if(SESSION.streak===3)showStreakFlash('3 IN A ROW',s.col);
+  if(SESSION.streak===5)showStreakFlash('ON FIRE',s.col);
+  const fb=document.getElementById('fb');
+  fb.className=`fb ${correct?'ok':'no'} show`;
+  fb.innerHTML=`<strong>${correct?'Correct.':'Incorrect.'}</strong> ${q.ex}`;
+  if(isTimed)autoAdvTimer=setTimeout(()=>nextQuestion(),5500);
+  else{const btn=document.getElementById('g-next');if(btn)setTimeout(()=>btn.classList.add('ready'),300);}
+}
+
+function nextQuestion(){
+  clearTimers();
+  SESSION.idx++;
+  if(SESSION.idx>=SESSION.questions.length)renderResults();
+  else renderQuestion();
+}
+
+function backToHub(){clearTimers();renderHub();}
+
+// ─────────────────────────────────────────────
+// RESULTS
+// ─────────────────────────────────────────────
+function renderResults(){
+  const skId=SESSION.skId;
+  const s=SKILLS[skId];
+  const sk=STATE.skills[skId];
+  const score=SESSION.correct;
+  const total=SESSION.questions.length;
+  const pct=Math.round((score/total)*100);
+  const mBefore=Math.round(SESSION.masteryBefore);
+  const mAfter=Math.round(sk.mastery);
+  const certified=mAfter>=CERT_THRESH&&mBefore<CERT_THRESH;
+  sk.sessions=(sk.sessions||0)+1;saveState();
+
+  document.getElementById('wrap').innerHTML=`
+  <div class="res">
+    <div class="g-nav">
+      <button class="g-back" onclick="renderHub()">← All Terms</button>
+    </div>
+    ${certified?`<div class="cert-banner" style="background:${s.col}15;border:1px solid ${s.col}44"><div class="cert-t" style="color:${s.col}">Certified: ${s.name}</div><div class="cert-s">Mastery threshold reached.</div></div>`:''}
+    <div class="res-head">
+      <div class="res-tag" style="color:${s.col}">${s.name}</div>
+      <div class="res-score">${score}/${total}</div>
+      <div class="res-sub">${pct}% accuracy</div>
+    </div>
+    <div class="mastery-block">
+      <div class="mb-head"><span>Mastery</span><span style="color:${s.col}">${getMasteryLabel(mAfter)}</span></div>
+      <div class="mb-bar"><div class="mb-base"></div><div class="mb-old" style="width:${mBefore}%;background:${s.col}"></div><div class="mb-new" id="mb-new" style="background:${s.col}"></div></div>
+      <div class="mb-vals"><span>Was ${mBefore}%</span><span style="color:${s.col}">Now ${mAfter}%</span></div>
+    </div>
+    <div class="xp-readout"><div class="xp-big">+${SESSION.xpEarned}</div><div class="xp-big-l">XP earned · Total ${STATE.xp} XP</div></div>
+    <div class="res-acts">
+      <button class="btn-prim" style="background:${s.col}" onclick="startSession('${skId}')">Drill Again</button>
+      <button class="btn-soft" onclick="renderHub()">All Terms</button>
+    </div>
+  </div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const el=document.getElementById('mb-new');if(el)el.style.width=mAfter+'%';}));
+}
+
+// ─────────────────────────────────────────────
+// HUB
+// ─────────────────────────────────────────────
+function renderHub(){
+  clearTimers();
+  const speed=STATE.drainSpeed||'med';
+
+  let html=`
+  <div class="hdr">
+    <div class="hdr-top">
+      <div>
+        <div class="hdr-title">Word <span class="hdr-em">Lab</span></div>
+        <div class="hdr-sub">Grammar & Literary Terms</div>
+      </div>
+      <div class="xp-block">
+        <div class="xp-n">${STATE.xp}<span style="font-family:var(--fm);font-size:.58rem;color:var(--t3);margin-left:.2rem">XP</span></div>
+        <div class="xp-l">Total</div>
+      </div>
+    </div>
+  </div>
+  <div class="speed-row">
+    <span class="speed-label">Drill Speed</span>
+    <div class="speed-opts">
+      <button class="speed-btn${speed==='slow'?' on':''}" onclick="setSpeed('slow')">Slow</button>
+      <button class="speed-btn${speed==='med'?' on':''}" onclick="setSpeed('med')">Med</button>
+      <button class="speed-btn${speed==='fast'?' on':''}" onclick="setSpeed('fast')">Fast</button>
+    </div>
+    <span class="speed-note">timed drills only</span>
+  </div>
+  <div class="sk-list">`;
+
+  SKILL_GROUPS.forEach(group=>{
+    html+=`<div class="sec-label">${group.label}</div>`;
+    group.ids.forEach(id=>{
+      const s=SKILLS[id];
+      const sk=STATE.skills[id];
+      const m=Math.round(sk.mastery);
+      const cert=m>=CERT_THRESH;
+      html+=`
+      <div class="sk-card" style="--sc:${s.col};border-left-color:${s.col}" onclick="startSession('${id}')">
+        <div class="sk-top">
+          <div class="sk-left">
+            <div class="sk-icon" style="color:${s.col}">${s.icon}</div>
+            <div><div class="sk-name">${s.name}</div><div class="sk-dsub">${s.sub}</div></div>
+          </div>
+          <div class="sk-right">
+            <div class="sk-badge${cert?' cert':''}" style="color:${cert?'var(--bg)':s.col};border-color:${s.col};${cert?'background:'+s.col:''}">${cert?'✓ Certified':getMasteryLabel(m)}</div>
+            ${s.timed?`<div class="sk-timed">timed</div>`:''}
+          </div>
+        </div>
+        <div class="sk-bot">
+          <div class="sk-trk"><div class="sk-fill" style="width:${m}%;background:${s.col}"></div></div>
+          <div class="sk-pct" style="color:${s.col}">${m}%</div>
+          <button class="sk-go" style="color:${s.col};border-color:${s.col}" onclick="event.stopPropagation();startSession('${id}')">Drill →</button>
+        </div>
+      </div>`;
+    });
+  });
+
+  html+=`</div>`;
+  document.getElementById('wrap').innerHTML=html;
+  setCSSVar('--sc','#2a5caa');
+}
+
+function setSpeed(s){STATE.drainSpeed=s;saveState();renderHub();}
+
+// ─────────────────────────────────────────────
+// EFFECTS
+// ─────────────────────────────────────────────
+function showXPFloat(xp){
+  const el=document.createElement('div');
+  el.className='xpf';el.style.cssText='color:var(--ok);left:50%;top:38%';
+  el.textContent=`+${xp} XP`;document.body.appendChild(el);
+  setTimeout(()=>el.remove(),950);
+}
+function showStreakFlash(msg,col){
+  const el=document.createElement('div');
+  el.className='streak-pop';
+  el.style.cssText=`background:${col};color:#faf8f4;left:50%;transform:translate(-50%,-50%)`;
+  el.textContent=msg;document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1000);
+}
+function setCSSVar(k,v){document.documentElement.style.setProperty(k,v);}
+
+renderHub();
+</script>
+</body>
+</html>
