@@ -651,6 +651,7 @@ function startSession(skId){
 
 function renderQuestion(){
   answered=false;
+  document.activeElement&&document.activeElement.blur();
   const skId=SESSION.skId;
   const s=SKILLS[skId];
   const q=SESSION.questions[SESSION.idx];
@@ -680,7 +681,7 @@ function renderQuestion(){
       ${q.opts.map((o,i)=>`<button class="opt" onclick="handleAnswer(${i})">${o}</button>`).join('')}
     </div>
     <div class="fb" id="fb"></div>
-    ${isTimed?'':`<button class="g-next" id="g-next" onclick="nextQuestion()">${SESSION.idx+1>=total?'See Results →':'Next →'}</button>`}
+    <button class="g-next" id="g-next" onclick="nextQuestion()">${SESSION.idx+1>=total?'See Results →':'Next →'}</button>
   </div>`;
 
   if(isTimed)setTimeout(()=>startDrain(DRAIN_SPEEDS[STATE.drainSpeed||'med']),60);
@@ -689,6 +690,7 @@ function renderQuestion(){
 function handleAnswer(chosen){
   if(answered)return;
   answered=true;
+  document.activeElement&&document.activeElement.blur();
   const skId=SESSION.skId;
   const s=SKILLS[skId];
   const isTimed=s.timed;
@@ -710,8 +712,11 @@ function handleAnswer(chosen){
   const fb=document.getElementById('fb');
   fb.className=`fb ${correct?'ok':'no'} show`;
   fb.innerHTML=`<strong>${correct?'Correct.':'Incorrect.'}</strong> ${q.ex}`;
-  if(isTimed)autoAdvTimer=setTimeout(()=>nextQuestion(),5500);
-  else{const btn=document.getElementById('g-next');if(btn)setTimeout(()=>btn.classList.add('ready'),300);}
+  if(isTimed){
+    autoAdvTimer=setTimeout(()=>nextQuestion(),5500);
+    const btn=document.getElementById('g-next');
+    if(btn)setTimeout(()=>btn.classList.add('ready'),400);
+  }else{const btn=document.getElementById('g-next');if(btn)setTimeout(()=>btn.classList.add('ready'),300);}
 }
 
 function nextQuestion(){
